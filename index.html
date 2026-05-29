@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Plaza Hotel & Casino — Vio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:       #6933CC;
+      --purple-dark:  #5427A8;
+      --purple-light: #EDE6F8;
+      --purple-badge: #F2EDFB;
+      --green:        #007A4D;
+      --green-light:  #E6F5EF;
+      --red:          #B71C1C;
+      --red-light:    #FDECEA;
+      --bg:           #F8F2EC;
+      --card:         #FFFFFF;
+      --border:       #E6DED5;
+      --text:         #1A1A1A;
+      --text-muted:   #6B6B6B;
+      --text-light:   #A0A0A0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+      max-width: 430px;
+      margin: 0 auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── MOBILE HEADER ─────────────────────────── */
+    .mobile-header {
+      background: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--border);
+      border-radius: 50%;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: none;
+      color: var(--text);
+    }
+
+    .header-center { flex: 1; min-width: 0; }
+
+    .header-property {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-dates {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-share {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--border);
+      border-radius: 50%;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: none;
+      color: var(--text-muted);
+    }
+
+    /* ── PROPERTY NAV ──────────────────────────── */
+    .property-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .property-nav::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .nav-tab.active {
+      color: var(--purple);
+      border-bottom-color: var(--purple);
+      font-weight: 600;
+    }
+
+    /* ── MAIN ─────────────────────────────────── */
+    .main { padding: 20px 16px 80px; }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* ── ROOM CARD ────────────────────────────── */
+    .room-card {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    /* Image grid — matches Vio mobile layout */
+    .room-images {
+      display: grid;
+      grid-template-columns: 1.72fr 1fr;
+      grid-template-rows: 122px 122px;
+      gap: 3px;
+    }
+
+    .room-img-main {
+      grid-row: 1 / 3;
+      grid-column: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .room-img-side {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .room-img-side-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0,0,0,.65);
+      color: #fff;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Room info below image */
+    .room-info { padding: 14px 16px 0; }
+
+    .room-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .room-specs { margin-bottom: 12px; }
+
+    .spec-line {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .spec-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .amenity-chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .amenity {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: var(--bg);
+    }
+
+    .room-details-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    /* ── OFFER CARD ───────────────────────────── */
+    .offer-card {
+      margin: 0 16px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .offer-top-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-selection { background: var(--purple-badge); color: var(--purple); }
+    .badge-vio       { background: var(--purple-badge); color: var(--purple); border: 1px solid #D4BEF5; }
+    .badge-soldout   { background: var(--red-light);   color: var(--red); }
+
+    .perks { margin-bottom: 10px; }
+
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      color: var(--green);
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .deal-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .offer-price {
+      text-align: right;
+      margin-top: 14px;
+      margin-bottom: 14px;
+    }
+
+    .price-only-vio {
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+
+    .price-row {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .price-row s { margin-right: 3px; }
+
+    .price-main {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .price-unit {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .price-total {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.5;
+    }
+
+    /* Side-by-side buttons */
+    .offer-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-freeze {
+      flex: 1;
+      padding: 13px;
+      background: #fff;
+      color: var(--purple);
+      border: 1.5px solid var(--purple);
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-book {
+      flex: 1;
+      padding: 13px;
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background .15s;
+    }
+
+    .btn-book:hover { background: var(--purple-dark); }
+    .btn-book:active { transform: scale(.98); }
+
+    /* ── LOADING OVERLAY ──────────────────────── */
+    .loading-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease;
+    }
+
+    .loading-backdrop.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .loader-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 40px 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3.5px solid var(--purple-light);
+      border-top-color: var(--purple);
+      border-radius: 50%;
+      animation: spin .75s linear infinite;
+    }
+
+    .loader-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .loader-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: -6px;
+      white-space: nowrap;
+    }
+
+    /* ── BOTTOM SHEET OVERLAY ─────────────────── */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .bottom-sheet {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 430px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      z-index: 201;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform .3s cubic-bezier(.32,.72,0,1);
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    .sheet-backdrop.open + .bottom-sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      background: #DDD;
+      border-radius: 2px;
+      margin: 12px auto 4px;
+    }
+
+    .sheet-head {
+      padding: 12px 20px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .sheet-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Selected room section */
+    .sheet-from {
+      padding: 16px 20px;
+      background: #FFFAFA;
+    }
+
+    .sheet-to {
+      padding: 16px 20px;
+      background: #F7FBF9;
+    }
+
+    .sheet-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .sheet-room-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .sheet-room-img {
+      width: 68px;
+      height: 52px;
+      border-radius: 7px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .sheet-room-img.faded { opacity: .65; }
+
+    .sheet-room-info { flex: 1; min-width: 0; }
+
+    .sheet-room-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-room-specs {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .perk-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .pt {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .pt-gray  { background: #F0F0F0; color: var(--text-muted); }
+    .pt-match { background: var(--green-light); color: var(--green); font-weight: 600; }
+
+    .sheet-room-price {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .sheet-price-main {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .sheet-price-main.faded { color: var(--text-light); }
+    .sheet-price-main.purple { color: var(--purple); }
+
+    .sheet-price-sub { font-size: 11px; color: var(--text-muted); }
+
+    /* Divider */
+    .sheet-divider {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .divider-icon {
+      width: 30px;
+      height: 30px;
+      border: 1.5px solid var(--border);
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .divider-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Price match note */
+    .sheet-price-note {
+      margin: 0 20px;
+      padding: 10px 14px;
+      background: var(--green-light);
+      border: 1px solid #B8DECE;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    /* Sheet footer */
+    .sheet-footer {
+      padding: 14px 20px 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-book-sheet {
+      width: 100%;
+      padding: 15px;
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background .15s;
+    }
+
+    .btn-book-sheet:hover { background: var(--purple-dark); }
+
+    .sheet-back-link {
+      display: block;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 12px 0 4px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── MOBILE HEADER ─────────────────────────────── -->
+<header class="mobile-header">
+  <button class="back-btn" aria-label="Back">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <div class="header-center">
+    <div class="header-property">Plaza Hotel &amp; Casino</div>
+    <div class="header-dates">Sep 04 – Sep 06 · 2 guests, 1 room</div>
+  </div>
+  <button class="header-share" aria-label="Share">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+  </button>
+</header>
+
+<!-- ── PROPERTY NAV ─────────────────────────────── -->
+<nav class="property-nav">
+  <div class="nav-tab">Photos</div>
+  <div class="nav-tab">Amenities</div>
+  <div class="nav-tab">Price trend</div>
+  <div class="nav-tab active">Rooms</div>
+  <div class="nav-tab">Reviews</div>
+  <div class="nav-tab">Location</div>
+  <div class="nav-tab">Property Policies</div>
+  <div class="nav-tab">FAQs</div>
+</nav>
+
+<!-- ── MAIN ─────────────────────────────────────── -->
+<main class="main">
+  <h1 class="section-title">Book on Vio</h1>
+
+  <div class="filters">
+    <span class="filter-label">Filter by:</span>
+    <button class="chip">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Freezable
+    </button>
+    <button class="chip">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      Free cancellation
+    </button>
+  </div>
+
+
+  <!-- ── ROOM 1: Deluxe Room ─────────────────── -->
+  <div class="room-card">
+    <div class="room-images">
+      <img class="room-img-main"
+        src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80"
+        alt="Deluxe Room">
+      <img class="room-img-side"
+        src="https://images.unsplash.com/photo-1631049421450-348ccd7f8949?w=300&q=70"
+        alt="">
+      <div class="room-img-side-wrap">
+        <img class="room-img-side"
+          src="https://images.unsplash.com/photo-1594563703937-fdc640497dcd?w=300&q=70"
+          alt="">
+        <div class="photo-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          3
+        </div>
+      </div>
+    </div>
+
+    <div class="room-info">
+      <h2 class="room-name">Deluxe Room</h2>
+      <div class="room-specs">
+        <div class="spec-line">
+          <span class="spec-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            1 King Bed
+          </span>
+          <em style="color:var(--text-light); font-style:normal">or</em>
+          <span class="spec-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            2 Queen Beds
+          </span>
+        </div>
+        <div class="spec-line">
+          <span class="spec-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Sleeps 4
+          </span>
+          <span class="spec-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            30 m²
+          </span>
+        </div>
+      </div>
+      <div class="amenity-chips">
+        <span class="amenity">❄️ Air Conditioning</span>
+        <span class="amenity">📶 Wi-Fi</span>
+        <span class="amenity">🚿 Private Bathroom</span>
+      </div>
+      <a class="room-details-link">Room details</a>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-top-label">
+        Today's lowest price
+        <span class="badge badge-selection">Your selection</span>
+      </div>
+      <div class="perks">
+        <div class="perk">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Free cancellation before Sep 2
+        </div>
+        <div class="perk">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Book now, pay later
+        </div>
+      </div>
+      <a class="deal-link">Deal details</a>
+
+      <div class="offer-price">
+        <div class="price-only-vio">
+          <span class="badge badge-vio">Only on Vio</span>
+        </div>
+        <div class="price-row">
+          <span class="price-main">€139</span>
+          <span class="price-unit"> / night</span>
+        </div>
+        <div class="price-total">€277 total 1 room, 2 nights<br>incl. taxes &amp; fees</div>
+      </div>
+
+      <div class="offer-btns">
+        <button class="btn-freeze">Freeze deal ✳️</button>
+        <button class="btn-book" onclick="openOverlay('deluxe')">Book &nbsp;›</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── ROOM 2: Superior King Room ──────────── -->
+  <div class="room-card">
+    <div class="room-images">
+      <img class="room-img-main"
+        src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80"
+        alt="Superior King Room">
+      <img class="room-img-side"
+        src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=300&q=70"
+        alt="">
+      <div class="room-img-side-wrap">
+        <img class="room-img-side"
+          src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=300&q=70"
+          alt="">
+        <div class="photo-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          5
+        </div>
+      </div>
+    </div>
+
+    <div class="room-info">
+      <h2 class="room-name">Superior King Room</h2>
+      <div class="room-specs">
+        <div class="spec-line">
+          <span class="spec-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            1 King Bed
+          </span>
+        </div>
+        <div class="spec-line">
+          <span class="spec-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Sleeps 2
+          </span>
+          <span class="spec-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            28 m²
+          </span>
+        </div>
+      </div>
+      <div class="amenity-chips">
+        <span class="amenity">❄️ Air Conditioning</span>
+        <span class="amenity">📶 Wi-Fi</span>
+        <span class="amenity">🚿 Private Bathroom</span>
+        <span class="amenity">🌅 City View</span>
+      </div>
+      <a class="room-details-link">Room details</a>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-top-label">Today's lowest price</div>
+      <div class="perks">
+        <div class="perk">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Free cancellation before Sep 2
+        </div>
+        <div class="perk">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="8 12 12 16 16 12"/></svg>
+          Breakfast included
+        </div>
+      </div>
+      <a class="deal-link">Deal details</a>
+
+      <div class="offer-price">
+        <div class="price-only-vio">
+          <span class="badge badge-vio">Only on Vio</span>
+        </div>
+        <div class="price-row">
+          <span class="price-main">€139</span>
+          <span class="price-unit"> / night</span>
+        </div>
+        <div class="price-total">€277 total 1 room, 2 nights<br>incl. taxes &amp; fees</div>
+      </div>
+
+      <div class="offer-btns">
+        <button class="btn-freeze">Freeze deal ✳️</button>
+        <button class="btn-book" onclick="openOverlay('superior')">Book &nbsp;›</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── ROOM 3: Premier Suite ────────────────── -->
+  <div class="room-card">
+    <div class="room-images">
+      <img class="room-img-main"
+        src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80"
+        alt="Premier Suite">
+      <img class="room-img-side"
+        src="https://images.unsplash.com/photo-1587213811864-fa6c8519c576?w=300&q=70"
+        alt="">
+      <div class="room-img-side-wrap">
+        <img class="room-img-side"
+          src="https://images.unsplash.com/photo-1571508601891-ca5e7a713859?w=300&q=70"
+          alt="">
+        <div class="photo-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          7
+        </div>
+      </div>
+    </div>
+
+    <div class="room-info">
+      <h2 class="room-name">Premier Suite</h2>
+      <div class="room-specs">
+        <div class="spec-line">
+          <span class="spec-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            1 King Bed
+          </span>
+        </div>
+        <div class="spec-line">
+          <span class="spec-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Sleeps 3
+          </span>
+          <span class="spec-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            45 m²
+          </span>
+        </div>
+      </div>
+      <div class="amenity-chips">
+        <span class="amenity">❄️ Air Conditioning</span>
+        <span class="amenity">📶 Wi-Fi</span>
+        <span class="amenity">🛁 Bathtub</span>
+        <span class="amenity">🌅 City View</span>
+        <span class="amenity">🛋️ Living Area</span>
+      </div>
+      <a class="room-details-link">Room details</a>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-top-label">Today's lowest price</div>
+      <div class="perks">
+        <div class="perk">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Free cancellation before Sep 2
+        </div>
+        <div class="perk">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="8 12 12 16 16 12"/></svg>
+          Breakfast included
+        </div>
+      </div>
+      <a class="deal-link">Deal details</a>
+
+      <div class="offer-price">
+        <div class="price-only-vio">
+          <span class="badge badge-vio">Only on Vio</span>
+        </div>
+        <div class="price-row">
+          <span class="price-main">€189</span>
+          <span class="price-unit"> / night</span>
+        </div>
+        <div class="price-total">€378 total 1 room, 2 nights<br>incl. taxes &amp; fees</div>
+      </div>
+
+      <div class="offer-btns">
+        <button class="btn-freeze">Freeze deal ✳️</button>
+        <button class="btn-book">Book &nbsp;›</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+
+<!-- ── LOADING OVERLAY ─────────────────────────── -->
+<div class="loading-backdrop" id="loadingBackdrop">
+  <div class="loader-card">
+    <div class="spinner"></div>
+    <div class="loader-label">Checking availability…</div>
+    <div class="loader-sub">Searching for the best option</div>
+  </div>
+</div>
+
+<!-- ── BOTTOM SHEET OVERLAY ───────────────────── -->
+<div class="sheet-backdrop" id="sheetBackdrop" onclick="handleBackdropClick(event)"></div>
+
+<div class="bottom-sheet" id="bottomSheet">
+  <div class="sheet-handle"></div>
+
+  <div class="sheet-head">
+    <div class="sheet-title">This offer is no longer available</div>
+    <div class="sheet-sub">We found you an equivalent room at the same price</div>
+  </div>
+
+  <!-- You selected (sold-out room) -->
+  <div class="sheet-from">
+    <div class="sheet-section-label">You selected</div>
+    <div class="sheet-room-row">
+      <img id="selected-img" class="sheet-room-img faded"
+        src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&q=70"
+        alt="Superior King Room">
+      <div class="sheet-room-info">
+        <div class="sheet-room-name">
+          <span id="selected-name">Superior King Room</span>
+          <span class="badge badge-soldout" style="font-size:10px">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            Sold out
+          </span>
+        </div>
+        <div id="selected-specs" class="sheet-room-specs">1 King Bed · Sleeps 2 · 28 m²</div>
+        <div class="perk-tags">
+          <span class="pt pt-gray">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Free cancellation
+          </span>
+          <span class="pt pt-gray">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="8 12 12 16 16 12"/></svg>
+            Breakfast
+          </span>
+        </div>
+      </div>
+      <div class="sheet-room-price">
+        <div class="sheet-price-main faded">€139</div>
+        <div class="sheet-price-sub">/ night</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <div class="sheet-divider">
+    <div class="divider-icon">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6933CC" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+    </div>
+    <span class="divider-text">We found an equivalent alternative</span>
+  </div>
+
+  <!-- Available alternative -->
+  <div class="sheet-to">
+    <div class="sheet-section-label">Available now</div>
+    <div class="sheet-room-row">
+      <img class="sheet-room-img"
+        src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=200&q=70"
+        alt="Premier King Room">
+      <div class="sheet-room-info">
+        <div class="sheet-room-name">Premier King Room</div>
+        <div class="sheet-room-specs">1 King Bed · Sleeps 2 · 26 m²</div>
+        <div class="perk-tags">
+          <span class="pt pt-match">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Free cancellation
+          </span>
+          <span class="pt pt-match">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Breakfast
+          </span>
+        </div>
+      </div>
+      <div class="sheet-room-price">
+        <div class="sheet-price-main purple">€139</div>
+        <div class="sheet-price-sub">/ night</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Price match note -->
+  <div style="padding: 0 20px 14px; background:#F7FBF9;">
+    <div class="sheet-price-note">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Same price · Same perks · Book with confidence
+    </div>
+  </div>
+
+  <!-- Footer CTA -->
+  <div class="sheet-footer">
+    <button class="btn-book-sheet" onclick="closeSheet()">
+      Book Premier King Room
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+    <a class="sheet-back-link" onclick="closeSheet()">Back to all rooms</a>
+  </div>
+</div>
+
+
+<script>
+  var rooms = {
+    deluxe: {
+      name:  'Deluxe Room',
+      specs: '1 King Bed · Sleeps 4 · 30 m²',
+      img:   'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=200&q=70',
+      alt:   'Deluxe Room'
+    },
+    superior: {
+      name:  'Superior King Room',
+      specs: '1 King Bed · Sleeps 2 · 28 m²',
+      img:   'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&q=70',
+      alt:   'Superior King Room'
+    }
+  };
+
+  function openOverlay(roomKey) {
+    var room = rooms[roomKey];
+    document.getElementById('selected-name').textContent = room.name;
+    document.getElementById('selected-specs').textContent = room.specs;
+    document.getElementById('selected-img').src = room.img;
+    document.getElementById('selected-img').alt = room.alt;
+
+    var loadingBackdrop = document.getElementById('loadingBackdrop');
+    var sheetBackdrop   = document.getElementById('sheetBackdrop');
+    var bottomSheet     = document.getElementById('bottomSheet');
+
+    // Stage 1: show loader
+    loadingBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    // Stage 2: after 1.6s fade loader, slide up sheet
+    setTimeout(function() {
+      loadingBackdrop.classList.remove('open');
+      setTimeout(function() {
+        sheetBackdrop.classList.add('open');
+        bottomSheet.style.transform = 'translateY(0)';
+      }, 230);
+    }, 1600);
+  }
+
+  function closeSheet() {
+    var sheetBackdrop = document.getElementById('sheetBackdrop');
+    var bottomSheet   = document.getElementById('bottomSheet');
+    sheetBackdrop.classList.remove('open');
+    bottomSheet.style.transform = 'translateY(100%)';
+    document.body.style.overflow = '';
+  }
+
+  function handleBackdropClick(e) {
+    if (e.target === document.getElementById('sheetBackdrop')) closeSheet();
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeSheet();
+      document.getElementById('loadingBackdrop').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+</body>
+</html>
